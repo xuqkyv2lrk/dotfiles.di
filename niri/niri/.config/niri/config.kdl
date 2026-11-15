@@ -180,7 +180,7 @@ animations {
 // ****
 
 binds {
-    Mod+Return { spawn "ghostty"; }
+    Mod+Return { spawn "ghostty-window"; }
     Mod+E { spawn "nautilus"; }
     Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+O { spawn "firefox"; }

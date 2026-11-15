@@ -99,7 +99,7 @@ border = "gradient"
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn:ghostty", repeat = false }
+"Mod+Return" = { action = "spawn:ghostty-window", repeat = false }
 "Mod+E" = { action = "spawn:nautilus", repeat = false }
 "Mod+O" = { action = "spawn:firefox", repeat = false }
 "Mod+D" = "spawn:noctalia msg panel-toggle launcher"

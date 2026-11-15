@@ -10,7 +10,7 @@ set $up k
 set $right l
 
 # Your preferred terminal emulator
-set $term ghostty
+set $term ghostty-window
 
 # ****
 # Theme
