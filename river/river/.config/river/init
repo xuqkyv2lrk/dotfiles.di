@@ -13,7 +13,7 @@ riverctl keyboard-layout us
 riverctl set-repeat 25 600
 
 # ---- Applications ----
-riverctl map normal "$mod" Return spawn foot
+riverctl map normal "$mod" Return spawn ghostty
 riverctl map normal "$mod" O      spawn firefox
 riverctl map normal "$mod" E      spawn nautilus
 riverctl map normal "$mod" D      spawn "noctalia msg panel-toggle launcher"

@@ -180,7 +180,7 @@ animations {
 // ****
 
 binds {
-    Mod+Return { spawn "foot"; }
+    Mod+Return { spawn "ghostty"; }
     Mod+E { spawn "nautilus"; }
     Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+O { spawn "firefox"; }
@@ -307,6 +307,14 @@ binds {
 window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
+}
+
+// Ghostty draws a translucent background (background-opacity); blur what shows through
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    background-effect {
+        blur true
+    }
 }
 
 // Block out password managers from screencasts.
