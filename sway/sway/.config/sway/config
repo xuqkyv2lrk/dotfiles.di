@@ -140,7 +140,7 @@ input "type:pointer" {
     floating_modifier $mod normal
 
     # Reload the configuration file
-    bindsym $mod+Shift+c reload
+    bindsym $mod+Ctrl+Shift+r reload
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t catppuccin -m 'Do you want to exit sway?' -B 'Yes' 'swaymsg exit'
@@ -166,7 +166,7 @@ bindsym Ctrl+Print exec record-region
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
-    bindsym $mod+$right focus right
+    # no $mod+$right: Mod+L locks, as in niri
     # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
@@ -237,6 +237,8 @@ bindsym Ctrl+Print exec record-region
 
     # Toggle the current focus between tiling and floating mode
     bindsym $mod+v floating toggle
+    bindsym $mod+c move position center
+    bindsym $mod+Shift+f fullscreen
 
     # Swap focus between the tiling area and the floating area
     bindsym $mod+space focus mode_toggle
@@ -304,7 +306,14 @@ bindsym $mod+Shift+n exec noctalia msg panel-toggle control-center notifications
 
 # Noctalia shell
 bindsym $mod+Shift+t exec noctalia msg bar-toggle
+bindsym $mod+l exec noctalia msg session lock
+bindsym $mod+Shift+c exec noctalia msg panel-toggle control-center
 bindsym $mod+Shift+i exec noctalia msg caffeine-toggle
+bindsym $mod+Shift+m exec noctalia msg media toggle
+bindsym $mod+comma exec noctalia msg settings-toggle
+bindsym $mod+Ctrl+w exec noctalia msg panel-toggle wallpaper
+bindsym $mod+Ctrl+v exec noctalia msg panel-toggle clipboard
+bindsym $mod+Shift+s exec noctalia msg screenshot-region
 
 for_window [title="File Operation Progress"] floating enable
 for_window [app_id="org.gnome.Nautilus"] floating enable, resize set 1000px 650px, move position center

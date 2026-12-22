@@ -63,11 +63,13 @@ riverctl map-pointer normal "$mod" BTN_MIDDLE toggle-float
 # ---- Noctalia IPC ----
 riverctl map normal "$mod+Shift"   N spawn "noctalia msg panel-toggle control-center notifications"
 riverctl map normal "$mod+Shift"   M spawn "noctalia msg media toggle"
-riverctl map normal "$mod+Shift"   S spawn "noctalia msg settings-toggle"
+riverctl map normal "$mod+Shift"   S spawn "noctalia msg screenshot-region"
 riverctl map normal "$mod+Shift"   C spawn "noctalia msg panel-toggle control-center"
 riverctl map normal "$mod+Shift"   T spawn "noctalia msg bar-toggle"
 riverctl map normal "$mod+Shift"   I spawn "noctalia msg caffeine-toggle"
 riverctl map normal "$mod+Control" V spawn "noctalia msg panel-toggle clipboard"
+riverctl map normal "$mod+Control" W spawn "noctalia msg panel-toggle wallpaper"
+riverctl map normal "$mod"         comma spawn "noctalia msg settings-toggle"
 
 # ---- Media and brightness (work on lock screen too) ----
 for mode in normal locked; do

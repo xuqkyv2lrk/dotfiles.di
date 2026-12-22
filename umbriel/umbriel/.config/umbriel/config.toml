@@ -146,6 +146,7 @@ border = "gradient"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+C" = { action = "window-center", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Ctrl+R" = "window-set-primary-extent:1.0"
 "Mod+Alt+1" = "window-set-primary-extent:0.333"
