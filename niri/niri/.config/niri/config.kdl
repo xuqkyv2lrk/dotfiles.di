@@ -191,6 +191,7 @@ binds {
     Mod+Ctrl+W { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     Mod+Shift+F { fullscreen-window; }
     Mod+V { toggle-window-floating; }
+    Mod+C { center-window; }
     Mod+Shift+N { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+Shift+M { spawn "noctalia" "msg" "media" "toggle"; }
     Mod+Comma { spawn "noctalia" "msg" "settings-toggle"; }
