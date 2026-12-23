@@ -378,4 +378,10 @@ window-rule {
     default-column-width { proportion 0.66667; }
 }
 
+// Kodi Flatpak: exact 16:9 at 1440p minus bar and gaps, so skins are not stretched
+window-rule {
+    match app-id="Kodi"
+    default-column-width { fixed 2471; }
+}
+
 include optional=true "local.kdl"
