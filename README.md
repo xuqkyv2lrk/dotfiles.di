@@ -102,7 +102,7 @@ Compositor configs delegate all shell functionality to Noctalia via IPC rather t
 <img src="./_docs/aerospace/logo.png" width="36px" style="vertical-align: top; margin-right: 5px" /><br />
 AeroSpace</h3>
 <div style="margin-top: 0; font-size: 0.9em;">
-A tiling window manager for macOS (Apple Silicon), using the native menu bar&nbsp;&nbsp;&nbsp;[ <a href="https://github.com/nikitabobko/AeroSpace">GitHub</a> · <a href="https://nikitabobko.github.io/AeroSpace/guide">Guide</a> ]
+A tiling window manager for macOS (Apple Silicon), with SketchyBar as the bar&nbsp;&nbsp;&nbsp;[ <a href="https://github.com/nikitabobko/AeroSpace">GitHub</a> · <a href="https://nikitabobko.github.io/AeroSpace/guide">Guide</a> ]
 </div>
 <br />
 </div>
@@ -136,8 +136,11 @@ stow gnome
 For macOS, stow the packages individually from the `macos/` directory:
 
 ```bash
-stow -d macos -t ~ aerospace borders
+stow -d macos -t ~ aerospace borders sketchybar
 ```
+
+SketchyBar replaces the native menu bar, so set that to hide automatically in
+System Settings.
 
 For full machine setup — package installation, hardware configuration, and bootstrapping — see [dotfiles.bootstrap](https://gitlab.com/wd2nf8gqct/dotfiles.bootstrap), or run `bash <(curl -fsSL dots.ethi.cz/boot)` on a fresh machine.
 
@@ -165,6 +168,7 @@ is an independent stow package targeting `~/.config` (or `~/` for systemd and bi
 |---------|-------------|
 | `macos/aerospace` | AeroSpace tiling window manager |
 | `macos/borders` | JankyBorders focused-window borders |
+| `macos/sketchybar` | SketchyBar status bar |
 
 ## License
 

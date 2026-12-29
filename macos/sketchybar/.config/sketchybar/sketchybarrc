@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# SketchyBar config (Catppuccin Mocha), started by aerospace.toml.
+# Needs the native menu bar set to auto-hide, else it covers this one.
+# Scripts here stick to bash 3.2 syntax, the version macOS ships.
+# Apply edits with: sketchybar --reload
+
+plugins="${CONFIG_DIR}/plugins"
+font="JetBrainsMono Nerd Font"
+
+readonly BASE=0xff1e1e2e
+readonly TEXT=0xffcdd6f4
+readonly SUBTEXT=0xffa6adc8
+readonly MAUVE=0xffcba6f7
+
+# aerospace.toml's outer.top must stay in step with this height.
+sketchybar --bar position=top height=32 color="${BASE}" padding_left=8 padding_right=8
+
+sketchybar --default \
+    icon.font="${font}:Bold:14.0" icon.color="${MAUVE}" \
+    label.font="${font}:Bold:13.0" label.color="${TEXT}" \
+    icon.padding_left=4 icon.padding_right=4 \
+    label.padding_left=4 label.padding_right=4 \
+    padding_left=4 padding_right=4
+
+sketchybar --add event aerospace_workspace_change
+
+for sid in 1 2 3 4 5 6 7 8 9; do
+    sketchybar --add item "space.${sid}" left \
+        --set "space.${sid}" \
+        icon="${sid}" icon.padding_left=8 icon.padding_right=8 \
+        label.drawing=off padding_left=1 padding_right=1 \
+        background.color="${MAUVE}" background.corner_radius=5 \
+        background.height=22 background.drawing=off \
+        click_script="aerospace workspace ${sid}"
+done
+
+# One hidden item restyles all nine workspaces, so an event runs one script
+# instead of nine. updates=on because hidden items otherwise never run.
+sketchybar --add item spaces left \
+    --set spaces drawing=off updates=on script="${plugins}/spaces.sh" \
+    --subscribe spaces aerospace_workspace_change front_app_switched space_windows_change system_woke
+
+sketchybar --add item front_app left \
+    --set front_app icon.drawing=off label.color="${SUBTEXT}" padding_left=8 \
+    script="${plugins}/front_app.sh" \
+    --subscribe front_app front_app_switched
+
+# Right-hand items are laid out from the screen edge inwards.
+sketchybar --add item clock right \
+    --set clock icon.drawing=off update_freq=10 script="${plugins}/clock.sh" \
+    --subscribe clock system_woke \
+    --add item battery right \
+    --set battery update_freq=120 script="${plugins}/battery.sh" \
+    --subscribe battery system_woke power_source_change \
+    --add item volume right \
+    --set volume script="${plugins}/volume.sh" \
+    --subscribe volume volume_change
+
+sketchybar --update
