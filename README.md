@@ -136,7 +136,7 @@ stow gnome
 For macOS, stow the packages individually from the `macos/` directory:
 
 ```bash
-stow -d macos aerospace
+stow -d macos -t ~ aerospace borders
 ```
 
 For full machine setup — package installation, hardware configuration, and bootstrapping — see [dotfiles.bootstrap](https://gitlab.com/wd2nf8gqct/dotfiles.bootstrap), or run `bash <(curl -fsSL dots.ethi.cz/boot)` on a fresh machine.
@@ -164,6 +164,7 @@ is an independent stow package targeting `~/.config` (or `~/` for systemd and bi
 | Package | Description |
 |---------|-------------|
 | `macos/aerospace` | AeroSpace tiling window manager |
+| `macos/borders` | JankyBorders focused-window borders |
 
 ## License
 

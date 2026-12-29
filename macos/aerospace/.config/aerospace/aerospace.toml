@@ -21,6 +21,8 @@ after-startup-command = [
     'layout --workspace 7 --root tiles',
     'layout --workspace 8 --root tiles',
     'layout --workspace 9 --root tiles',
+    # No arguments, so borders reads ~/.config/borders/bordersrc.
+    'exec-and-forget borders',
 ]
 start-at-login = true
 

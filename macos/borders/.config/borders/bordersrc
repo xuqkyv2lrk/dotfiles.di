@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# JankyBorders config — colors mirror the niri border (Catppuccin Mocha).
+# Re-run this file to apply edits to the running borders process.
+
+options=(
+    style=round
+    # Wider than niri's 2: part of the stroke sits under the window edge.
+    width=4.0
+    hidpi=on
+    active_color=0xffcba6f7
+    inactive_color=0xff585b70
+)
+
+borders "${options[@]}"
